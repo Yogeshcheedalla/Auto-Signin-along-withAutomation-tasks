@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Inter:wght@300;400;700;900&display=swap');
+
+:root {
+    --logic-primary: #00ff41;
+    --logic-secondary: #003b00;
+    --bg-black: #000500;
+    --glass: rgba(0, 20, 0, 0.8);
+    --border: rgba(0, 255, 65, 0.2);
+    --text-glow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-black);
+    color: var(--logic-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0, 59, 0, 0.2) 0%, transparent 100%),
+        linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: var(--text-glow);
+}
+
+.subtitle {
+    font-family: 'Fira Code', monospace;
+    opacity: 0.8;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+}
+
+.card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    color: var(--logic-primary);
+    padding: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    outline: none;
+    resize: none;
+    margin-bottom: 1rem;
+}
+
+.btn-solve {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: 1px solid var(--logic-primary);
+    color: var(--logic-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-solve:hover {
+    background: var(--logic-primary);
+    color: var(--bg-black);
+    box-shadow: 0 0 20px var(--logic-primary);
+}
+
+/* Thinking Tree */
+.think-stream {
+    height: 600px;
+    overflow-y: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.branch {
+    border-left: 2px solid var(--border);
+    margin-left: 1rem;
+    padding-left: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.node {
+    margin-bottom: 0.5rem;
+}
+
+.node-type {
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.type-thought { background: #003b00; color: #fff; }
+.type-choice { background: #004d40; color: #fff; }
+.type-dp { background: #1a237e; color: #fff; }
+.type-result { background: #2e7d32; color: #fff; }
+
+.memo-hit {
+    color: #ffd700;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Tree Visualization */
+#tree-viz {
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: var(--logic-primary); }

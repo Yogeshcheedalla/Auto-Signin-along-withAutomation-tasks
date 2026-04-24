@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Agent | Intelligent Automation</title>
+    <meta name="description" content="A powerful AI-driven agent for automated website login and navigation.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Login Agent</h1>
+            <p class="subtitle">Next-generation credentials automation engine</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Configuration Panel -->
+            <section class="card" id="config-card">
+                <div class="input-group">
+                    <label for="url">Target URL</label>
+                    <input type="url" id="url" placeholder="https://example.com/login" required>
+                </div>
+                <div class="input-group">
+                    <label for="username">Username / Email</label>
+                    <input type="text" id="username" placeholder="admin@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••••••" required>
+                </div>
+
+                <!-- CAPTCHA Section -->
+                <div class="captcha-config">
+                    <div class="toggle-group">
+                        <label class="switch">
+                            <input type="checkbox" id="captcha-toggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="toggle-label">Auto CAPTCHA Solver</span>
+                    </div>
+                    <div id="captcha-api-group" class="input-group hidden">
+                        <label for="captcha-key">OpenRouter API Key</label>
+                        <input type="password" id="captcha-key" value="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" placeholder="sk-or-v1-••••">
+                    </div>
+                </div>
+                
+                <button class="btn-primary" id="login-btn">
+                    <span id="btn-text">Execute Login</span>
+                </button>
+            </section>
+
+            <!-- Monitoring Console -->
+            <section class="card" id="console-card">
+                <div class="console-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div class="console" id="console-log">
+                    <div class="log-entry">
+                        <span class="log-time">[16:21:40]</span>
+                        <span class="log-info">System initialized. Awaiting credentials...</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Engine | Recursive Decision Agent</title>
+    <link rel="stylesheet" href="solver_style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Recursive Logic Engine</h1>
+            <p class="subtitle">> DEEP_DIVE_MODE: ENABLED | DP_MEMOIZATION: ACTIVE</p>
+        </header>
+
+        <main class="main-layout">
+            <!-- Problem Input -->
+            <section class="card">
+                <label for="problem-input">PROBLEM STATEMENT</label>
+                <textarea id="problem-input" placeholder="Enter a complex problem, scenario, or strategic decision task..."></textarea>
+                
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label>Max Depth: 5</label>
+                    </div>
+                </div>
+
+                <button class="btn-solve" id="solve-btn">Initialize Deep Dive</button>
+                
+                <div id="stats" style="margin-top: 2rem; font-family: 'Fira Code', monospace; font-size: 0.8rem;">
+                    <div>NODES_EXPLORED: <span id="node-count">0</span></div>
+                    <div>MEMO_HITS: <span id="memo-count">0</span></div>
+                </div>
+            </section>
+
+            <!-- Thinking Process -->
+            <section class="card">
+                <div class="think-stream" id="think-stream">
+                    <div class="node">
+                        <span class="node-type type-thought">SYSTEM</span>
+                        <span>Awaiting initialization...</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="solver_app.js"></script>
+</body>
+</html>
